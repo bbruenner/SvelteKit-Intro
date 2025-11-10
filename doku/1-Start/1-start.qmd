@@ -1,0 +1,229 @@
+---
+title: "1. Start"
+subtitle: "node Installieren"
+format:
+  revealjs: 
+    slide-number: true
+    chalkboard: 
+      buttons: false
+    preview-links: auto
+    # logo: images/quarto.png
+    css: ../styles.css
+    footer: 'SvelteKit Intro | Benedikt Brünner'
+resources:
+  - demo.pdf
+---
+---
+title: "1. Start"
+subtitle: "Node & SvelteKit installieren (macOS · Windows · Linux)"
+format:
+  revealjs: 
+    slide-number: true
+    chalkboard: 
+      buttons: false
+    preview-links: auto
+    # logo: images/quarto.png
+    css: ../styles.css
+    footer: "SvelteKit Intro | Benedikt Brünner"
+resources:
+  - demo.pdf
+---
+
+## Ziel & Überblick
+
+In <strong>10–15 Minuten</strong> zu einer lauffähigen SvelteKit‑Dev‑Umgebung:
+
+::: incremental
+- Node.js (LTS) mit **Versionsmanager** installieren
+- Paketmanager aktivieren (npm/pnpm/yarn via **Corepack**)
+- Neues **SvelteKit**‑Projekt anlegen
+- Dev‑Server starten (Standard: <code>http://localhost:5173</code>)
+:::
+
+::: footer
+Kurzreferenz: Node LTS · nvm / nvm‑windows · Corepack · sv create
+:::
+
+---
+
+## Voraussetzungen
+
+- Terminal / PowerShell mit Internetzugang  
+- Rechte zum Installieren von Software  
+- (Optional) Code‑Editor, z. B. VS Code
+
+::: {.callout-tip}
+## Tipp
+
+**Empfehlung:** Installiere Node **immer** mit einem Versionsmanager (nvm / nvm‑windows). So kannst du Node‑Versionen sauber wechseln, ohne dein System „zu verkleben“.
+:::
+
+---
+
+## Node‑Version wählen
+
+- **SvelteKit benötigt Node ≥ 18.13** (aktuelles **LTS** empfohlen).  
+- LTS ist stabiler und erhält lange Sicherheitsupdates.
+
+::: footer
+Merke: „Aktuelles LTS“ nehmen – nicht „Current“/„Nightly“ für Produktiv‑Projekte.
+:::
+
+---
+
+## Installation: macOS & Linux (empfohlen: nvm)
+
+### 1) nvm installieren
+
+```bash
+# macOS & Linux (bash/zsh)
+# 1) nvm installieren (Versionsnummer ggf. anpassen, siehe nvm-Repo)
+export NVM_VERSION="v0.40.3"
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/$NVM_VERSION/install.sh | bash
+
+# 2) Shell neu laden (eine der folgenden, je nach Shell)
+source ~/.bashrc   || true
+source ~/.zshrc    || true
+
+# 3) Prüfen
+command -v nvm
+```
+
+2) Node LTS installieren & prüfen
+
+# LTS installieren & aktivieren
+nvm install --lts
+nvm use --lts
+
+# Versionen prüfen
+node -v
+npm -v
+
+::: {.callout-note}
+Falls nvm nicht gefunden wird: Terminal neu starten oder
+export NVM_DIR=”$HOME/.nvm” sowie
+[ -s “$NVM_DIR/nvm.sh” ] && . “$NVM_DIR/nvm.sh” in die Shell‑RC eintragen.
+:::
+
+⸻
+
+Installation: Windows (empfohlen: nvm‑windows)
+
+1) nvm‑windows Setup
+	•	Lade den Installer („nvm‑setup.exe“) aus dem offiziellen Repo und führe ihn aus.
+	•	Beste Praxis: Vorher vorhandenes „standalone“ Node deinstallieren (vermeidet PATH‑Konflikte).
+	•	Starte PowerShell als Administrator für nvm‑Befehle (Symlinks).
+
+2) Node LTS installieren & prüfen
+
+# Verfügbare Versionen anzeigen und passende LTS merken
+nvm list available
+
+# Beispiel: eine LTS-Version installieren (x.y.z anpassen)
+nvm install 22.11.0
+nvm use 22.11.0
+
+# Versionen prüfen
+node -v
+npm -v
+
+::: {.callout-note}
+Alternative ohne Versionsmanager:
+
+winget install --id=OpenJS.NodeJS.LTS -e
+
+(Praktisch, aber weniger flexibel als nvm‑windows.)
+:::
+
+⸻
+
+Windows mit WSL (Optional)
+
+Wenn du WSL2 (Ubuntu) nutzt, folge einfach der macOS/Linux‑Anleitung in deiner WSL‑Shell (nvm für Linux installieren).
+
+⸻
+
+Paketmanager via Corepack (optional, aber empfohlen)
+
+Corepack verwaltet pnpm & yarn versioniert – ideal für Team‑Setups.
+
+# einmalig aktivieren (macOS/Linux/Windows)
+corepack enable
+
+# pnpm aktuell aktivieren
+corepack prepare pnpm@latest --activate
+
+# prüfen
+pnpm -v
+
+::: {.callout-tip}
+Du kannst weiterhin npm verwenden. pnpm lohnt sich wegen schneller Installs und platzsparendem Store.
+:::
+
+⸻
+
+SvelteKit‑Projekt anlegen
+
+Variante A (neu, mit Svelte CLI „sv“ · npm):
+
+# neues Projekt
+npx sv create my-app
+cd my-app
+
+# falls bei der Erstellung nicht bereits geschehen:
+npm install
+
+# Dev-Server
+npm run dev
+# -> öffne http://localhost:5173
+
+Variante B (pnpm):
+
+# äquivalent zu npx: pnpm dlx
+pnpm dlx sv create my-app
+cd my-app
+pnpm install
+pnpm run dev
+
+Fallback (älter, weiterhin verbreitet):
+
+# ohne sv-CLI
+npm create svelte@latest my-app
+cd my-app
+npm install
+npm run dev
+
+Weitere Varianten:
+yarn dlx sv create my-app · bunx sv create my-app · deno run npm:sv create my-app
+
+⸻
+
+Checkliste & Troubleshooting {.smaller}
+
+::: incremental
+	•	node -v zeigt eine LTS‑Version (z. B. 20.x/22.x/24.x).
+	•	npm -v bzw. pnpm -v funktioniert (ggf. corepack enable).
+	•	Dev‑Server läuft unter localhost:5173 (Firewall/Proxy prüfen).
+	•	Auf Windows nvm‑Befehle als Administrator ausführen.
+	•	Bei nvm: command not found (macOS/Linux) Shell‑RC laden.
+:::
+
+# nützliche Kommandos
++ ```nvm list```   
+  +  installierte Node-Versionen
++ nvm list available # verfügbare Versionen (Windows: nvm-windows)
++ nvm install 24     # spezifische Hauptversion (Beispiel)
++ nvm use 24
+
+
+⸻
+
+Nächste Schritte
+	•	VS Code + Svelte‑Extension installieren
+	•	Adapter wählen & Deployment (Node, Vercel, Netlify, Cloudflare …)
+	•	PNPM/Yarn Versionen pro Projekt via Corepack pinnen
+
+::: footer
+Tipp: Projekt-README mit Node-/PM-Version und Startskripten pflegen.
+:::
+
